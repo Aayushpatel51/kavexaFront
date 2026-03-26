@@ -4,7 +4,9 @@ import { NextRequest, NextResponse } from 'next/server';
 export async function POST(req: NextRequest) {
   const body = await req.json();
 
-  const res = await fetch(`${process.env.API_URL}/auth/login`, {
+  // Use the route proxy so the browser never talks to the upstream API directly.
+  const proxyUrl = new URL('/api/proxy/auth/login', req.url);
+  const res = await fetch(proxyUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(body),
