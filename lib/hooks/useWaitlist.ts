@@ -20,7 +20,7 @@ export function useJoinWaitlist(options?: UseJoinWaitlistOptions) {
     },
     onError: (err: Error) => {
       toast.error('Something went wrong', {
-        description: err.message,
+        description: 'Please try again later',
       })
     },
   });

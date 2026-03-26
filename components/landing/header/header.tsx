@@ -80,13 +80,13 @@ export default function HeroHeader() {
                                 </ul>
                             </div>
                             <div className="flex w-full flex-col space-y-3 sm:flex-row sm:gap-3 sm:space-y-0 md:w-fit">
-                                {/* <Button                                    
+                                <Button                                    
                                     variant="outline"
                                     size="sm">
-                                    <Link href="#">
+                                    <Link href="/login">
                                         <span>Login</span>
                                     </Link>
-                                </Button> */}
+                                </Button>
                                 <Button  
                                     asChild                                                                      
                                     size="sm">
