@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import Link from 'next/link'
 import { AuthService } from "@/lib/services/auth.service";
 import { toast } from "sonner";
+import PublicRouteGuard from "@/components/auth/public-route-guard";
 
 export default function ForgotPasswordPage() {
 
@@ -36,6 +37,7 @@ export default function ForgotPasswordPage() {
 
     return (
         <section className="flex min-h-screen bg-zinc-50 px-4 py-16 md:py-32 dark:bg-transparent">
+            <PublicRouteGuard />
             <form
                 onSubmit={onSubmit}
                 className="bg-muted m-auto h-fit w-full max-w-sm overflow-hidden rounded-[calc(var(--radius)+.125rem)] border shadow-md shadow-zinc-950/5 dark:[--color-muted:var(--color-zinc-900)]">

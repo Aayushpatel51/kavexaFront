@@ -38,7 +38,7 @@ export const AuthService = {
           typeof payload?.message === 'string' && payload.message
             ? payload.message
             : 'Login failed';
-        throw new Error(message);
+        throw new Error('Login failed');
       }
       return payload as LoginResponse;
     }),
@@ -56,13 +56,13 @@ export const AuthService = {
           typeof payload?.message === 'string' && payload.message
             ? payload.message
             : 'Registration failed';
-        throw new Error(message);
+        throw new Error('Registration failed');
       }
       return payload as RegisterResponse;
     }),
 
   forgotPassword: (data: forgotPasswordRequest): Promise<{ success: boolean }> =>
-    fetch('/api/proxy/auth/forgot-password', {
+    fetch('/api/proxy/auth/forget-password', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data),
@@ -78,5 +78,6 @@ export const AuthService = {
       }
       return payload as { success: boolean };
     }),
+
 };
 
