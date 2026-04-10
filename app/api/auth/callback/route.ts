@@ -8,7 +8,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.redirect(new URL('/login', req.url))
   }
 
-  const response = NextResponse.redirect(new URL('/landing', req.url))
+  const response = NextResponse.redirect(new URL('/home', req.url))
 
   response.cookies.set('access_token', token, {
     httpOnly: true,

@@ -18,6 +18,12 @@ export type forgotPasswordRequest = {
 
 export type LoginResponse = {
   success: boolean;
+  user: {
+    id: number;
+    email: string;
+    fname: string;
+    lname: string;
+  };
 };
 
 export type RegisterResponse = {
@@ -32,7 +38,7 @@ export const AuthService = {
       body: JSON.stringify(data),
       credentials: 'include',
     }).then(async (r) => {
-      const payload = await r.json().catch(() => ({}));
+      const payload = await r.json().catch(() => ({}));      
       if (!r.ok) {
         const message =
           typeof payload?.message === 'string' && payload.message

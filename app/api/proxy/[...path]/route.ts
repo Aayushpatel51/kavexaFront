@@ -25,7 +25,7 @@ async function toUpstreamBody(req: NextRequest) {
 
 async function handler(
   req: NextRequest,
-  { params }: { params: Promise<{ path: string[] }> }  // ← Promise type
+  { params }: { params: Promise<{ path: string[] }> } 
 ) {
   if (!API_URL) {
     return NextResponse.json(
@@ -51,7 +51,7 @@ async function handler(
   }
   const nestUrl = `${API_URL}/${nestPath}${url.search}`;
 
-  const cookieStore = await cookies();  // ← also needs await in Next.js 15
+  const cookieStore = await cookies(); 
   const token = cookieStore.get('access_token')?.value;
 
   try {
@@ -85,6 +85,15 @@ async function handler(
     if (contentType.includes('application/json')) {
       const data = await res.json();
       return NextResponse.json(data, { status: res.status, headers: responseHeaders });
+    }
+
+    if (
+      contentType.includes('application/zip') ||
+      contentType.includes('application/octet-stream') ||
+      contentType.includes('application/pdf') ||
+      contentType.includes('application/vnd')
+    ) {
+      return new NextResponse(res.body, { status: res.status, headers: responseHeaders });
     }
 
     const text = await res.text();

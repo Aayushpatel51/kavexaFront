@@ -20,7 +20,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (isAuthenticated && isPublicOnlyRoute) {
-    return NextResponse.redirect(new URL("/dashboard", request.url));
+    return NextResponse.redirect(new URL("/home", request.url));
   }
 
   if (!isAuthenticated && !isPublicOnlyRoute) {

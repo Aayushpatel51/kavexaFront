@@ -9,8 +9,8 @@ import Link from 'next/link'
 import { Eye, EyeOff } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { AuthService } from "@/lib/services/auth.service";
-import { toast } from "sonner";
 import PublicRouteGuard from "@/components/auth/public-route-guard";
+import { useAuthStore } from "@/store/authStore";
 
 export default function LoginPage() {
 
@@ -24,15 +24,17 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
+    const { setUser } = useAuthStore();
+
     const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
         setError(null);
         setLoading(true);
 
         try {
-            await AuthService.login({ email, password });
-
-            router.push('/landing');
+            const data = await AuthService.login({ email, password });
+            setUser(data.user);            
+            router.push('/home');
         } catch (err) {
             // toast.error('Login failed');
             setError(err instanceof Error ? err.message : 'Login failed');

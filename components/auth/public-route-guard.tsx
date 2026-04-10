@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { Spinner } from "../ui/spinner";
 
 export default function PublicRouteGuard() {
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function PublicRouteGuard() {
 
         const data: { authenticated?: boolean } = await res.json();
         if (data.authenticated) {
-          router.replace("/dashboard");
+          router.replace("/home");
           return;
         }
 
@@ -54,7 +55,7 @@ export default function PublicRouteGuard() {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/95">
-      <p className="text-sm text-muted-foreground">Checking session...</p>
+      <Spinner />
     </div>
   );
 }

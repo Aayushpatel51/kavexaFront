@@ -18,8 +18,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(data, { status: res.status });
   }
 
-  const response = NextResponse.json({ success: true });  
-  // ✅ Set cookie
+  const response = NextResponse.json({ success: true, user: data });  
+  
   response.cookies.set('access_token', data.token, {
     httpOnly: true,
     secure: false,
